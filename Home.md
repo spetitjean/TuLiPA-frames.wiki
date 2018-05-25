@@ -78,7 +78,33 @@ The frame is referred to by the variable `?X0`. The description of the types, he
 
 ### Creation of the type hierarchy
 
+The type hierarchy is described in the same file as the frames. Its creation is documented [here](http://dokufarm.phil.hhu.de/xmg/#framedescribing_semantics_using_typed_feature_structures).
+
 ### The Lexicon 1: Lemmas
+
+The lemma entries are described in the `lemma` dimension, and compiled using the `lex` converter. This is what a lemma entry might look like: 
+```
+class LemmaEat
+{
+  <lemma> {
+    entry <- "eat";
+    sem   <- FrameEat; 
+    cat   <- v;
+    fam   <- n0Vn1
+   }
+}
+```
+
+The name of the entry is represented as a string, all others are represented as types. `sem <- FrameEat` states that the lemma is linked to frames of the class 'FrameEat'. The syntactic category of the lemma is 'v' and the tree family the lemma can anchor to is 'n0Vn1'. Thus, the parser will try to anchor this lemma to anchor nodes with category v in trees of the family 'n0Vn1'. The XMG file containing this lemma entry must also provide the following information in its header:
+```
+type CAT = {v}
+type FAM = {n0Vn1}
+type SEM = {FrameEat}
+
+feature entry: string
+feature cat  : CAT
+feature fam  : FAM
+```
 ### The Lexicon 2: Inflected forms
 
 The morphological entries are described in the `morpho` dimension and compiled in the `mph` compiler. 
