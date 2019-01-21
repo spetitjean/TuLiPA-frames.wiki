@@ -11,6 +11,7 @@ TuLiPA needs a set of resources, which should be given as parameters, either usi
 * Batch processing (`-b`): the path to a file containing a set of sentences to parse (line separated).
 * XML output (`-x`): instead of opening the GUI, the result of the parse is written in a file.
 * XMG-WebGUI output (`-xg`): same as `-x`, but the XML file produced is compatible with the [XMG-WebGUI tree viewer](http://xmg.phil.hhu.de/index.php/upload/upload_viewer).
+* Output file (`-o`): the path to the XML output file.
 
 ## The Grammar: LTAG and Frames
 
