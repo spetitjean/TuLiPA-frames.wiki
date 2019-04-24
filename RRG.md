@@ -74,7 +74,8 @@ Here is an example for bracketed descriptions of tree and feature structures and
 the(NP*[DEF=+] (DEF-OP[OP=NP,l=[DEF=+,OPS=[NP=+]],r=[DEF=-,OPS=[NP=-]]] <>))
 ```
 
-![](./pic/RRG-simplefs.png)
+
+![](./pic/RRG-fs.png)
 
 ## Input and Output
 For RRG parsing with TuLiPA, no graphical output is available yet. 
