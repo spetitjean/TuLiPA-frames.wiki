@@ -5,7 +5,7 @@ The involved tree composition operations are *substitution* (as in TAG), *wrappi
 
 The example demonstrates a simple derivation, where the argument trees for *Asterix* and *fondue* are substituted and the modifier *sometimes* is added via sister adjunction.
 
-![](pic/RRG-example-sisadj-subst.png | width=300)
+![](pic/RRG-example-sisadj-subst.png)
 
 ## Creating RRG resources
 
@@ -50,7 +50,7 @@ declare ?Co ?Adv ?Anch
   }
 }
 ```
-![](./pic/RRG-example-quickly.png | width = 100)
+![](./pic/RRG-example-quickly.png)
 
 ## Lexical elements
 The separation of syntax and lexicon in RRG grammars is still under development. 
@@ -75,7 +75,7 @@ the(NP*[DEF=+] (DEF-OP[OP=NP,l=[DEF=+,OPS=[NP=+]],r=[DEF=-,OPS=[NP=-]]] <>))
 ```
 
 
-![](./pic/RRG-fs.png | width=200)
+![](./pic/RRG-fs.png)
 
 ## Input and Output
 For RRG parsing with TuLiPA, no graphical output is available yet. 
