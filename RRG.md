@@ -1,23 +1,24 @@
 # RRG and TuLiPA
 
-TuLiPA can be used to parse Role and Reference Grammar (RRG, Van Valin 2005). TuLiPA for RRG implements the formalization described by Kallmeyer and Osswald (2017). The involved tree composition operations are *substitution* (as in TAG), *wrapping substitution*, and *sister adjunction*.
+TuLiPA can be used to parse Role and Reference Grammar (RRG, Van Valin 2005). TuLiPA for RRG implements the formalization of RRG described by Kallmeyer and Osswald (2017). 
+The involved tree composition operations are *substitution* (as in TAG), *wrapping substitution*, and *sister adjunction*.
 
-The example demonstrates a simple derivation, where the arguments (*Asterix*, *fondue*) are substituted and the modifier *sometimes* is added via sister adjunction.
+The example demonstrates a simple derivation, where the argument trees for *Asterix* and *fondue* are substituted and the modifier *sometimes* is added via sister adjunction.
 
 ![](pic/RRG-example-sisadj-subst.png)
 
 ## Creating RRG resources
 
 RRG resources can be described either with XMG or in a bracketed, tab-separated format. 
-Describing syntactic trees in XMG is described briefly [here](./Creation-Of-Resources#creating-a-grammar) and in more detail [here](https://github.com/spetitjean/XMG-2/wiki/3:-Dimensions#syn-a-tree-description-language).
+Describing syntactic trees in XMG is explained briefly [here](https://github.com/spetitjean/TuLiPA-frames/wiki/Creation-Of-Resources#creating-a-grammar) and in more detail [here](https://github.com/spetitjean/XMG-2/wiki/3:-Dimensions#syn-a-tree-description-language).
 An example for the bracketed format can be found [here](https://github.com/spetitjean/TuLiPA-frames/blob/master/resources/test_rrg/smash.tsv).
 
 Describing elementary trees for RRG requires a fixed set of node types. 
-These are described by node properties in XMG and by syntactic annotations in bracketed trees.
+These are described by node properties in XMG and by a set of symbols in bracketed trees.
 
 Substitution nodes are leaf nodes that are not lexical nodes. They are the nodes at which subtrees are added via substitution.
-The splitting point for elementary trees used for wrapping substitution is indicated by a dominance edge (*d-edge*). The daughter node of that edge is called the *d-daughter*. Either the d-edge is drawn as a dashed line, or the ddaughter is marked by a subscript $d$.
-Auxiliary trees are all elementary trees that are added to the derivation via sister-adjunction. Their root nodes are marked by a $*$. 
+The splitting point for elementary trees used for wrapping substitution is indicated by a dominance edge (*d-edge*). The daughter node of that edge is called the *d-daughter*. Either the d-edge is drawn as a dashed line, or the ddaughter is marked by a subscript *d*.
+Auxiliary trees are all elementary trees that are added to the derivation via sister adjunction. Their root nodes are marked by a \*. 
 All other trees are initial trees.
 The following table shows the node types used to describe RRG resources.
 
@@ -36,7 +37,8 @@ type MARK = {flex,subst,star,ddaughter}
 property mark : MARK
 ```
 
-Node types are declared together with the node category. The modifier elementary tree from the example resource serves as an example.  
+Node types are declared together with the node category. 
+The modifier elementary tree from the resource toy grammar `test-sisadj.mg` serves as an example. A commented version of this grammar can be found [here](https://github.com/spetitjean/TuLiPA-frames/blob/master/resources/test_rrg/test_sisadj.mg).  
 ```
 class advmod_1
 declare ?Co ?Adv ?Anch
@@ -50,13 +52,10 @@ declare ?Co ?Adv ?Anch
 ```
 ![](./pic/RRG-example-quickly.png)
 
-A commented toy RRG XMG resource can be found [here](https://github.com/spetitjean/TuLiPA-frames/blob/master/resources/test_rrg/test_sisadj.mg).
-
-
 ## Lexical elements
 The separation of syntax and lexicon in RRG grammars is still under development. 
 In the most recent version, lexical elements need to be part of the elementary trees. 
-RRG trees created using XMG can contain any number $n\le 0$ of lexical elements. 
+RRG trees created using XMG can contain any number of lexical elements. 
 For resources described in the bracketed format, the number of lexical elements per tree is restricted to 1.
 
 ### Feature structures
@@ -65,7 +64,7 @@ For resources described in the bracketed format, the number of lexical elements 
 Syntactic information and the RRG-specific *operator projection* and *peripheral elements* are organized via feature structures on nodes and edges. 
 For a detailed discussion, see Kallmeyer and Osswald (2017). 
 
-The left and right feature structures of an edge are defined through features $l$ and $r$ on the daughter of that edge.
+The left and right feature structures of an edge are defined through features *l* and *r* on the daughter of that edge.
 
 The description of feature structures in XMG is explained [here](https://github.com/spetitjean/XMG-2/wiki/3:-Dimensions#syn-a-tree-description-language).
 
@@ -75,17 +74,14 @@ Here is an example for bracketed descriptions of tree and feature structures and
 the(NP*[DEF=+] (DEF-OP[OP=NP,l=[DEF=+,OPS=[NP=+]],r=[DEF=-,OPS=[NP=-]]] <>))
 ```
 
-![](pic/RRG-simplefs.png)
-
-
-
+![](./pic/RRG-simplefs.png)
 
 ## Input and Output
 For RRG parsing with TuLiPA, no graphical output is available yet. 
 To perform RRG parsing with TuLiPA, please use the command line option `-rrg` or chose the RRG parser in the GUI.
 
-XML is the standard in put format. If you choose the bracketed format, please use the command line option `-rrgbrin`. 
-The console output is always provided. 
+The standard input format is xml. If you choose the bracketed format, please use the command line option `-rrgbrin`. 
+The console output is always printed. 
 To create an xml file in the XMG format with all resulting parses, please use the command line option `-xg -o <outfile.xml>`. 
 
 You can also use the batch processing option `-b <filewithsentences>` to parse more than one sentence at once.
