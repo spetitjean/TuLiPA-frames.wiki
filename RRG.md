@@ -85,7 +85,7 @@ The standard input format is xml. If you choose the bracketed format, please use
 The console output is always printed. 
 To create an xml file in the XMG format with all resulting parses, please use the command line option `-xg -o <outfile.xml>`. 
 
-To convert a bracketed grammar in .tsv format to a grammar in the XMG/XML-format, use the option '-brack2XML'. Some other options have to be used, so the command will look like this:
+To convert a bracketed grammar in .tsv format to a grammar in the XMG/XML-format, use the option `-brack2XML`. Some other options have to be used, so the command will look like this:
 ```
 java -jar TuLiPA-frames.jar -rrg -rrgbrin -s "bla bla" -brack2XML -g <infile.tsv> -xg -o <outfile.xml>
 ```
