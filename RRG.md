@@ -52,11 +52,11 @@ declare ?Co ?Adv ?Anch
 ```
 ![](./pic/RRG-example-quickly.png)
 
-## Lexical elements
-The separation of syntax and lexicon in RRG grammars is still under development. 
-In the most recent version, lexical elements need to be part of the elementary trees. 
-RRG trees created using XMG can contain any number of lexical elements. 
-For resources described in the bracketed format, the number of lexical elements per tree is restricted to 1.
+## Lexical elements 
+For resources in the bracketed format, the number of lexical elements per tree is restricted to 1.
+However, RRG trees created using XMG can contain any number of lexical elements, and the separation of syntax and lexicon is possible.
+Lexical elements are either parts of the elementary trees, or the lemmas and morphological information are stored separately. Lemmas and inflected forms (morphological entries) are loaded via the command line with the -l and -m options, and with the Lemma and Morphological entries fields in the graphical interface. This procedure is described [here](https://github.com/spetitjean/TuLiPA-frames/wiki/Creation-Of-Resources#the-lexicon). 
+
 
 ### Feature structures
 
