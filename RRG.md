@@ -78,10 +78,12 @@ the(NP*[DEF=+] (DEF-OP[OP=NP,l=[DEF=+,OPS=[NP=+]],r=[DEF=-,OPS=[NP=-]]] <>))
 ![](./pic/RRG-fs.png)
 
 ## Input and Output
-For RRG parsing with TuLiPA, no graphical output is available yet. 
+
 To perform RRG parsing with TuLiPA, please use the command line option `-rrg` or chose the RRG parser in the GUI.
 
-The standard input format is xml. If you choose the bracketed format, please use the command line option `-rrgbrin`. 
+For RRG parsing with TuLiPA, the **parse results are displayed** in a web browser by default. TuLiPA starts a local server on port 1612 and you can view the parsing results by going to `http://localhost:1612/` in your web browser. The display is tested on Mozilla Firefox and Chromium. To change the port, use the `-port` option. If you do not want to view the parse results graphically, please use the `-no-gui` command line option.
+
+The standard **input format** is xml. If you choose the bracketed format, please use the command line option `-rrgbrin`. 
 The console output is always printed. 
 To create an xml file in the XMG format with all resulting parses, please use the command line option `-xg -o <outfile.xml>`. 
 
@@ -99,15 +101,20 @@ Please note that you still have to specify the sentence option with an arbitrary
 
 The order of the command line options is irrelevant. 
 
-Grammar compiled with XMG, one sentence, no xml output.
+Grammar compiled with XMG, one sentence, graphical output on default port and no xml output.
 ```
 java -jar TuLiPA-frames.jar -g resources/test_rrg/test_sisadj.xml -v -rrg -s "Mary quickly entered theRoom"
 ```
 
-Grammar in bracketed format, one sentence, xml output to out.xml. If the part `xg -o out.xml` is left out, the xml is printed to the console.
+Grammar compiled with XMG, one sentence, graphical output on non-default port and no xml output.
+```
+java -jar TuLiPA-frames.jar -g resources/test_rrg/test_sisadj.xml -v -rrg -s "Mary quickly entered theRoom" -port 2345
+```
+
+Grammar in bracketed format, one sentence, no graphical output, xml output to out.xml. If the part `xg -o out.xml` is left out, the xml is printed to the console.
 
 ```
-java -jar TuLiPA-frames.jar -rrg -rrgbrin -g resources/test_rrg/smash.tsv -s "What does John think Bill smashed" -xg -o out.xml
+java -jar TuLiPA-frames.jar -rrg -rrgbrin -g resources/test_rrg/smash.tsv -s "What does John think Bill smashed" -xg -o out.xml -no-gui
 ```
 
 Grammar in bracketed format, parsing a list of sentences stored in `sentences-without-punct.txt`. The output format is still being developed.
